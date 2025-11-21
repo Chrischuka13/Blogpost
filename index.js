@@ -5,11 +5,16 @@ const app = express()
 const blogRouter = require('./routes/blogRouter')
 require('dotenv').config()
 
+
 console.log(process.env.secret);
 
 
 app.use(express.json())
 app.use('/api/v2/blogs', blogRouter)
+app.get('/', (req, res)=>{
+    res.status(200).json({success: true, msg: 'server is live'})
+})
+app.use('not found')
 
 const start = async() =>{
     try {
